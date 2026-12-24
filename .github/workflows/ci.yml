@@ -29,7 +29,7 @@ jobs:
       CI: "true"
       RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version: stable
@@ -64,7 +64,7 @@ jobs:
       CI: "true"
       RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version: stable
