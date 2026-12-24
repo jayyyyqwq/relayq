@@ -1,0 +1,10 @@
+.git
+.github
+.env
+bin
+docs
+bench
+*.exe
+*.test
+*.log
+README.md

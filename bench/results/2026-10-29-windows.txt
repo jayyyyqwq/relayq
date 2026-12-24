@@ -1,0 +1,56 @@
+goos: windows
+goarch: amd64
+pkg: github.com/jayyyyqwq/relayq/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics         
+BenchmarkEnqueue-16             	   60422	     38190 ns/op
+BenchmarkEnqueue-16             	   46341	     49590 ns/op
+BenchmarkEnqueue-16             	   54225	     48377 ns/op
+BenchmarkEnqueue-16             	   47340	     48067 ns/op
+BenchmarkEnqueue-16             	   56733	     43824 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-16         	    3657	    605216 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-16         	    3708	    608837 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-16         	    3522	    622739 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-16         	    3854	    602039 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-16         	    4023	    604706 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-16        	    6684	    322883 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-16        	    6841	    328320 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-16        	    6728	    328967 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-16        	    7047	    326374 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-16        	    7018	    389526 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-16         	   10045	    235776 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-16         	   10117	    231184 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-16         	    9950	    236521 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-16         	   10292	    230968 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-16         	   10008	    232371 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-16        	   18742	    126462 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-16        	   18360	    133237 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-16        	   17030	    141373 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-16        	   17872	    142454 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-16        	   18062	    128227 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-16        	   16268	    148531 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-16        	   13975	    150023 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-16        	   14994	    152171 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-16        	   13910	    146785 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-16        	   15328	    145847 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-16       	   26750	     81474 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-16       	   27836	     80523 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-16       	   27375	     82501 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-16       	   26866	     82127 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-16       	   26082	     79331 ns/op
+BenchmarkPickupLatency/poll=10ms-16                    	       8	 273207500 ns/op	         6.309 median-ms	        12.20 p95-ms
+BenchmarkPickupLatency/poll=10ms-16                    	       8	 278410325 ns/op	         6.504 median-ms	        11.87 p95-ms
+BenchmarkPickupLatency/poll=10ms-16                    	       8	 266015150 ns/op	         5.748 median-ms	        10.66 p95-ms
+BenchmarkPickupLatency/poll=10ms-16                    	       8	 269464600 ns/op	         6.034 median-ms	        11.54 p95-ms
+BenchmarkPickupLatency/poll=10ms-16                    	       8	 258550875 ns/op	         5.107 median-ms	        11.99 p95-ms
+BenchmarkPickupLatency/poll=100ms-16                   	       1	2650250900 ns/op	        69.97 median-ms	       110.0 p95-ms
+BenchmarkPickupLatency/poll=100ms-16                   	       1	2633557100 ns/op	        68.51 median-ms	       104.3 p95-ms
+BenchmarkPickupLatency/poll=100ms-16                   	       1	2390581000 ns/op	        28.72 median-ms	        77.68 p95-ms
+BenchmarkPickupLatency/poll=100ms-16                   	       1	2490560100 ns/op	        68.12 median-ms	       104.7 p95-ms
+BenchmarkPickupLatency/poll=100ms-16                   	       1	2638777400 ns/op	        78.53 median-ms	       109.7 p95-ms
+BenchmarkPickupLatency/poll=1s-16                      	       1	23861103100 ns/op	       644.2 median-ms	      1153 p95-ms
+BenchmarkPickupLatency/poll=1s-16                      	       1	23883901700 ns/op	       756.5 median-ms	       894.8 p95-ms
+BenchmarkPickupLatency/poll=1s-16                      	       1	24493467200 ns/op	       642.3 median-ms	      1084 p95-ms
+BenchmarkPickupLatency/poll=1s-16                      	       1	23068676500 ns/op	       660.2 median-ms	      1117 p95-ms
+BenchmarkPickupLatency/poll=1s-16                      	       1	24097489600 ns/op	       532.9 median-ms	      1077 p95-ms
+PASS
+ok  	github.com/jayyyyqwq/relayq/bench	299.576s

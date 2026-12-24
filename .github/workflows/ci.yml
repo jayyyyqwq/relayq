@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: relayq
+          POSTGRES_PASSWORD: relayq
+          POSTGRES_DB: relayq
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relayq -d relayq"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      CI: "true"
+      RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - name: vet
+        run: go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: test
+        run: go test -race -cover -count=1 ./...
+
+  bench-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: relayq
+          POSTGRES_PASSWORD: relayq
+          POSTGRES_DB: relayq
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relayq -d relayq"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      CI: "true"
+      RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      # A few iterations only: this proves the benchmarks still run, it does not measure anything.
+      - name: benchmark smoke run
+        run: go test -run '^$' -bench 'Enqueue|LeaseAndComplete' -benchtime 50x ./bench

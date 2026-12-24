@@ -1,0 +1,8 @@
+.env
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+*.log
+*.fail

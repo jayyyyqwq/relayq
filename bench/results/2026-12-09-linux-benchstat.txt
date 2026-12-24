@@ -1,0 +1,23 @@
+goos: linux
+goarch: amd64
+pkg: github.com/jayyyyqwq/relayq/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics         
+                                       │ ./bench/results/2026-12-09-linux.txt │
+                                       │                sec/op                │
+Enqueue-2                                                       559.4µ ±  10%
+LeaseAndComplete/workers=1/batch=1-2                            2.840m ±   4%
+LeaseAndComplete/workers=1/batch=10-2                           1.533m ±   2%
+LeaseAndComplete/workers=4/batch=1-2                            1.361m ± 106%
+LeaseAndComplete/workers=4/batch=10-2                           759.9µ ±   7%
+LeaseAndComplete/workers=16/batch=1-2                           79.95m ± 103%
+LeaseAndComplete/workers=16/batch=10-2                          32.96m ± 249%
+PickupLatency/poll=10ms-2                                       311.9m ±  10%
+geomean                                                         6.159m
+
+                          │ ./bench/results/2026-12-09-linux.txt │
+                          │              median-ms               │
+PickupLatency/poll=10ms-2                            9.406 ± 20%
+
+                          │ ./bench/results/2026-12-09-linux.txt │
+                          │                p95-ms                │
+PickupLatency/poll=10ms-2                            14.63 ± 32%

@@ -1,0 +1,76 @@
+goos: linux
+goarch: amd64
+pkg: github.com/jayyyyqwq/relayq/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics         
+BenchmarkEnqueue-2            	     290	    528243 ns/op
+BenchmarkEnqueue-2            	     337	    526030 ns/op
+BenchmarkEnqueue-2            	     292	    555722 ns/op
+BenchmarkEnqueue-2            	     328	    596269 ns/op
+BenchmarkEnqueue-2            	     296	    614593 ns/op
+BenchmarkEnqueue-2            	     280	    563042 ns/op
+BenchmarkEnqueue-2            	     273	    631457 ns/op
+BenchmarkEnqueue-2            	     320	    548270 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      60	   2737992 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      57	   3107303 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      56	   2842600 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      56	   2837450 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      61	   2747324 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      60	   2854548 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      58	   2890087 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=1-2         	      61	   2777440 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     106	   1536913 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     106	   1520893 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     106	   1531324 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     106	   1555645 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     104	   1520593 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     104	   1535384 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     104	   1504346 ns/op
+BenchmarkLeaseAndComplete/workers=1/batch=10-2        	     103	   1541551 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     153	   1140440 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     139	   1496030 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	      84	   3260862 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	      96	   2799821 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     139	   1305673 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     120	   1318462 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     118	   1316858 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=1-2         	     115	   1403974 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     192	    840860 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     237	    731603 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     219	    785358 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     222	    773637 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     194	    787901 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     247	    737895 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     240	    706046 ns/op
+BenchmarkLeaseAndComplete/workers=4/batch=10-2        	     226	    746242 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       6	  25284670 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       1	 156833525 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       2	  77977018 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       1	 234798303 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       2	  81920572 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       1	 162344543 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       4	  38022152 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=1-2        	       6	  27667204 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       6	  34931569 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       1	 154695475 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	      12	  12623657 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       7	  21709290 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       5	  30980248 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       7	  22029423 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       2	 114930156 ns/op
+BenchmarkLeaseAndComplete/workers=16/batch=10-2       	       2	  84960736 ns/op
+PASS
+ok  	github.com/jayyyyqwq/relayq/bench	42.374s
+goos: linux
+goarch: amd64
+pkg: github.com/jayyyyqwq/relayq/bench
+cpu: AMD Ryzen 7 7730U with Radeon Graphics         
+BenchmarkPickupLatency/poll=10ms-2         	       1	 314491035 ns/op	         7.529 median-ms	        15.01 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 311200398 ns/op	        10.19 median-ms	        13.80 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 300656953 ns/op	         9.492 median-ms	        13.87 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 298188634 ns/op	         7.479 median-ms	        14.93 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 312605912 ns/op	        10.56 median-ms	        14.48 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 325246939 ns/op	        10.16 median-ms	        15.65 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 279154808 ns/op	         8.925 median-ms	        14.79 p95-ms
+BenchmarkPickupLatency/poll=10ms-2         	       1	 313718614 ns/op	         9.320 median-ms	         9.985 p95-ms
+PASS
+ok  	github.com/jayyyyqwq/relayq/bench	3.118s

@@ -1,0 +1,32 @@
+# Local development stack.
+#   docker compose up -d --wait postgres    database only (what the tests use)
+#   docker compose --profile worker up --build    database and a demo worker
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: relayq
+      POSTGRES_PASSWORD: relayq
+      POSTGRES_DB: relayq
+    ports:
+      - "127.0.0.1:54330:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relayq -d relayq"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    profiles: ["worker"]
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://relayq:relayq@postgres:5432/relayq?sslmode=disable
+    command: ["work"]
+
+volumes:
+  pgdata:
