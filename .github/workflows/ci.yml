@@ -30,7 +30,7 @@ jobs:
       RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       - name: gofmt
@@ -65,7 +65,7 @@ jobs:
       RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@localhost:5432/relayq?sslmode=disable
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       # A few iterations only: this proves the benchmarks still run, it does not measure anything.
